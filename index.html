@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stack Arquitetura</title>
+<meta name="description" content="Projetamos máquinas de negócio: arquitetura para negócios em crescimento, com um conceito que evolui junto com eles.">
+<style>
+@font-face{font-family:Blinker;font-weight:400;font-display:swap;src:url(blinker-400.woff2) format("woff2")}
+@font-face{font-family:Blinker;font-weight:600;font-display:swap;src:url(blinker-600.woff2) format("woff2")}
+@font-face{font-family:Blinker;font-weight:700;font-display:swap;src:url(blinker-700.woff2) format("woff2")}
+@font-face{font-family:Blinker;font-weight:800;font-display:swap;src:url(blinker-800.woff2) format("woff2")}
+[hidden]{display:none!important}
+:root{color-scheme:light;--blue:#2a7ec9;--deep:#1a629f;--ink:#0a0a0a;--mute:#50565b;--fog:#eef0f1;--oak:#d8b88c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.45 Blinker,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1272px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+section{padding-block:clamp(56px,8vw,112px)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,68px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:26px;line-height:1.15;font-weight:700}
+p{max-width:62ch;text-wrap:pretty}img,svg{display:block;max-width:100%}a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 18px/1.2 Blinker,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+.band{background:var(--deep);color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:46px;height:46px;fill:var(--blue);flex:none}
+.logo i{width:110px;height:46px;background:currentColor;-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat}
+nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{padding-block:clamp(16px,3vw,40px) clamp(56px,7vw,96px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero p{font-size:21px;margin:24px 0 32px;max-width:40ch;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.mark g{animation:set .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes set{from{transform:translateY(-26px);opacity:0}}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.mark{max-width:480px}nav{gap:0 20px}}
+</style>
+<header><div class="w">
+<a class="logo" href="#topo" aria-label="Stack Arquitetura, início"><svg viewBox="0 0 275 275" aria-hidden="true"><path id="sym" d="M81 0V81H0A81 81 0 0 1 81 0ZM97 0h81v81H97ZM194 0h81a81 81 0 0 1-81 81ZM0 97h81v81A81 81 0 0 1 0 97ZM97 97h81v81H97ZM194 97a81 81 0 0 1 81 81h-81ZM81 194v81H0a81 81 0 0 1 81-81ZM97 194h81v81H97ZM194 194h81a81 81 0 0 1-81 81Z"/></svg><i></i></a>
+<nav aria-label="Principal"><a href="#metodo">Método</a><a href="#servicos">Serviços</a><a href="#projetos">Projeto</a><a href="#contato">Contato</a></nav>
+</div></header>
+<main id="topo">
+<div class="hero"><div class="w">
+<div>
+<h1>Projetamos máquinas de negócio.</h1>
+<p>E fazemos o conceito evoluir junto com o seu negócio.</p>
+<div class="acts"><a class="btn" href="#contato">Falar sobre o meu negócio</a><a class="btn o" href="#projetos">Ver um projeto</a></div>
+</div>
+<svg class="mark" viewBox="0 0 275 275" role="img" aria-label="Interior de loja com expositores iluminados, visto através do símbolo da Stack">
+<defs id="clips"></defs><g id="mods" style="animation:none"><image href="hero.jpg" width="275" height="275" preserveAspectRatio="xMidYMid slice" clip-path="url(#all)"/></g><clipPath id="all"><use href="#sym"/></clipPath></svg>
+</div></div>
+
+<style>
+#metodo{background:var(--oak)}
+#metodo .top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-bottom:clamp(40px,6vw,72px)}
+#metodo h3{margin-bottom:8px}
+.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.cyc li{background:#fff;border:2px solid var(--ink);padding:18px 18px 20px;position:relative}
+.cyc b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}.cyc span{font-size:17px;color:var(--mute);line-height:1.35;display:block}
+.cyc li:not(:last-child)::after{content:"";position:absolute;right:-27px;top:calc(50% - 7px);border:7px solid transparent;border-left:11px solid var(--ink)}
+.back{margin:0 12.5%;height:52px;border:2px solid var(--ink);border-top:0;position:relative}
+.back::before{content:"";position:absolute;left:-9px;top:-14px;border:7px solid transparent;border-bottom:11px solid var(--ink)}
+.back span{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:var(--oak);padding:0 14px;font-weight:700;white-space:nowrap}
+.lead{font-size:21px;font-weight:700;margin-bottom:28px;max-width:46ch}
+@media(max-width:860px){#metodo .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cyc{grid-template-columns:minmax(0,1fr);gap:26px}.cyc li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;border:7px solid transparent;border-top:11px solid var(--ink)}.back{margin:26px 0 0;height:auto;border:2px dashed var(--ink);padding:12px;text-align:center}.back::before{display:none}.back span{position:static;transform:none;background:none;padding:0;white-space:normal}}
+</style>
+<section id="metodo"><div class="w">
+<div class="top"><h2>Entendemos para projetar. E projetamos para entender.</h2><div><h3>Imersão na operação</h3><p>Estudamos o que você oferece, como atende, como vende e quem é o cliente antes de desenhar.</p></div><div><h3>Projeto com finalidade</h3><p>Cada decisão de layout responde a uma meta do negócio, não a um gosto.</p></div><div><h3>Tecnologia a favor</h3><p>Processos digitais encurtam prazos e reduzem o custo do projeto.</p></div></div>
+<p class="lead">O negócio muda. O conceito evolui com ele.</p><p style="margin:-16px 0 32px">Novos produtos, novas formas de vender, novos formatos de unidade. Acompanhamos o negócio ao longo do tempo e criamos cada nova versão do conceito.</p><ol class="cyc" aria-label="Ciclo do conceito"><li><b>Conceito de loja</b><span>A ideia e o modelo da unidade</span></li><li><b>Protótipo</b><span>A primeira unidade construída e ajustada</span></li><li><b>Manual de padrões</b><span>O que funcionou vira regra</span></li><li><b>Manual de implantação</b><span>Cada nova unidade abre pronta</span></li></ol>
+<div class="back"><span>Cada volta gera uma nova versão do conceito</span></div>
+</div></section>
+
+<style>
+.srv h3 small{display:block;font-size:17px;font-weight:600;font-style:italic;color:var(--mute);margin-top:6px}
+.srv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px clamp(24px,4vw,64px);padding-block:36px;border-top:2px solid var(--ink)}
+#servicos h2{margin-bottom:clamp(32px,5vw,64px);max-width:18ch}
+.srv li{padding-left:22px;position:relative;margin-bottom:6px}.srv li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--blue)}
+.srv:nth-of-type(3n+2) li::before{border-radius:10px 0 0 0}.srv:nth-of-type(3n) li::before{border-radius:0 0 10px 0}
+@media(max-width:860px){.srv{grid-template-columns:minmax(0,1fr)}}
+#servicos{background:var(--fog)}
+</style>
+<section id="servicos"><div class="w">
+<h2>O que a Stack oferece</h2><p style="margin:-40px 0 clamp(32px,5vw,56px);font-size:21px">Quatro entregas, do conceito a cada nova abertura. Em todas, cada decisão passa por uma pergunta: quanto isso devolve ao negócio?</p>
+<div class="srv"><h3>Conceito de loja<small>Store concept</small></h3><p>A ideia e o modelo da unidade: como ela funciona, o que transmite ao cliente e como o espaço se organiza para vender e atender. Inclui a estimativa de investimento.</p></div>
+<div class="srv"><h3>Protótipo ou unidade piloto</h3><p>A primeira unidade construída do conceito. Projetamos a partir da operação e das medidas do imóvel, acompanhamos a obra e ajustamos depois da inauguração, antes de repetir o modelo.</p></div>
+<div class="srv"><h3>Manual de padrões arquitetônicos<small>Store design guidelines</small></h3><p>O documento que define a aparência e as características da unidade: layout, materiais, cores, mobiliário e expositores, iluminação e fachada.</p></div>
+<div class="srv"><h3>Manual de implantação</h3><p>A versão prática para abrir cada nova unidade: como aplicar o padrão a um imóvel diferente, passo a passo, sem perder o conceito.</p></div>
+</div></section>
+
+<style>
+#peca{padding-block:0;background:#fff}
+#peca .pin{height:340vh;position:relative}
+#peca .st{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:clamp(24px,4vw,64px)}
+#peca .cv{position:relative;overflow:hidden}#peca canvas{width:100%;height:min(86vh,760px);display:block}
+#peca .lab{position:absolute;left:0;top:0;font:700 15px/1.2 Blinker,Arial,sans-serif;background:var(--ink);color:#fff;padding:4px 9px;white-space:nowrap;pointer-events:none;opacity:0}
+#peca .dim{position:absolute;left:0;top:0;font:700 15px/1.2 Blinker,Arial,sans-serif;color:var(--deep);background:#fff;padding:1px 5px;white-space:nowrap;pointer-events:none;opacity:0}
+#peca .lab i{display:inline-block;width:11px;height:11px;margin-right:6px;border:1px solid #fff;vertical-align:-1px}
+#peca h2{margin-bottom:24px}#peca h3{font-size:28px}#peca p{color:var(--mute);min-height:4.4em;margin-top:8px}
+#peca .ph{display:flex;gap:6px;margin-bottom:18px;max-width:320px}#peca .ph i{flex:1;height:5px;background:var(--fog)}#peca .ph i.on{background:var(--blue)}
+#peca dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;max-width:420px}#peca dd{font-size:38px;font-weight:800;line-height:1}#peca dt{font-size:15px;line-height:1.2;color:var(--mute);margin-top:4px}
+@media(max-width:860px){#peca .st{grid-template-columns:minmax(0,1fr);align-content:center;gap:4px}#peca h2{font-size:28px;margin-bottom:12px}#peca h3{font-size:22px}#peca canvas{height:64svh}#peca .ph{margin-bottom:10px}#peca .cv{margin-inline:calc(-1*clamp(16px,4vw,48px))}#peca dl{display:none}#peca p{min-height:0}#peca .lab{font-size:13px}}
+</style>
+<section id="peca"><div class="pin"><div class="st w">
+<div><h2>Do conceito à expansão</h2><div class="ph" id="pph"><i></i><i></i><i></i><i></i></div><h3 id="pt">Conceito de loja</h3><p id="pcap">Role a página e veja a loja ser montada.</p><dl><div><dd id="pa">75</dd><dt>m² de loja</dt></div><div><dd id="pe">12</dd><dt>expositores</dt></div><div><dd id="pm">4</dd><dt>mesas</dt></div></dl></div>
+<div class="cv"><canvas id="pc" role="img" aria-label="Desenho de uma loja que se monta conforme a página rola: planta, paredes, móveis e cores, e por fim a mesma loja reorganizada num imóvel de outro tamanho"></canvas><span class="lab" id="l0"><i style="background:#d8b88c"></i>Expositor</span><span class="lab" id="l1"><i style="background:#d8b88c"></i>Mesa de atendimento</span><span class="lab" id="l2"><i style="background:#f6f5f2"></i>Caixa</span><span class="lab" id="l3"><i style="background:#1a629f"></i>Fachada</span></div>
+</div></div></section>
+
+<style>
+#processo .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:40px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:clamp(28px,4vw,48px)}
+.tabs button{min-height:56px;padding:12px 4px 0;font:700 19px/1.2 Blinker,Arial,sans-serif;color:#fff;background:transparent;border:0;border-top:5px solid rgba(255,255,255,.3);text-align:left;cursor:pointer}
+.tabs button.done{border-top-color:var(--oak)}.tabs button[aria-selected=true]{border-top-color:#fff}.tabs .n{opacity:.7;margin-right:6px}
+.stage{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:280px}
+.stage svg{width:100%;max-width:240px;fill:rgba(255,255,255,.18)}.stage .on{fill:#fff}.stage .txt{animation:in .35s ease-out}
+.stage h3{font-size:clamp(30px,3.4vw,44px);font-weight:800}.stage p{font-size:21px;margin:12px 0 20px}
+.stage li{padding-left:22px;position:relative;margin-bottom:6px}.stage li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--oak)}
+.nav2{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.nav2 .btn{background:#fff;color:var(--ink);border-color:#fff}.nav2 .btn.o{background:transparent;color:#fff}.nav2 .btn:disabled{opacity:.35;cursor:default}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:860px){#processo .top,.stage{grid-template-columns:minmax(0,1fr)}.stage svg{max-width:120px}.tabs .l{display:none}.tabs .n{opacity:1;font-size:22px}}
+</style>
+<section id="processo" class="band"><div class="w">
+<div class="top"><h2>Como trabalhamos</h2><p>Do estudo da operação a cada nova unidade aberta, e depois seguimos juntos. Já tem uma unidade que funciona? Entramos na etapa certa.</p></div>
+<div class="tabs" role="tablist" aria-label="Etapas" id="tabs"></div>
+<div class="stage" id="stage" role="tabpanel" aria-live="polite"><div class="txt"><h3>Conceito de loja</h3><p>Estudamos a operação por dentro e desenhamos o espaço que ela pede.</p></div></div>
+<div class="nav2"><button class="btn o" type="button" id="prev">Anterior</button><button class="btn" type="button" id="next">Próxima etapa</button></div>
+</div></section>
+
+<style>
+#projetos .top{display:flex;flex-wrap:wrap;gap:16px 64px;justify-content:space-between;align-items:end;margin-bottom:40px}#projetos .top p{max-width:46ch;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 20px}
+.gal figure{grid-column:span 7}.gal figure:nth-child(1){grid-column:1/-1}.gal .q{grid-column:span 5}
+.gal img{width:100%;height:clamp(250px,37vw,470px);object-fit:cover}.gal figure:nth-child(1) img{height:auto}
+figcaption{margin-top:10px;font-size:17px;color:var(--mute)}figcaption b{color:var(--ink);font-weight:700}
+@media(max-width:700px){.gal figure:nth-child(n){grid-column:1/-1}}
+</style>
+<section id="projetos"><div class="w">
+<div class="top"><h2>Um projeto por dentro</h2><p>Estudo da Stack para uma ótica de rua com 76 m², em imagens 3D. Nossa experiência vem desse varejo: exposição densa, atendimento sentado e muita peça pequena por metro.</p></div>
+<div class="gal">
+<figure><img src="salao.jpg" alt="Salão com mesas de atendimento, expositores iluminados nas laterais e caixa ao fundo" loading="lazy"><figcaption><b>Salão visto da entrada.</b> Exposição nas laterais, atendimento no centro e caixa ao fundo</figcaption></figure>
+<figure class="q"><img src="expositor.jpg" alt="Expositor de madeira e metal com óculos em painéis iluminados e gavetas na base" loading="lazy"><figcaption><b>Expositor iluminado.</b> Produto na altura dos olhos e estoque na base</figcaption></figure>
+<figure><img src="mesa.jpg" alt="Mesa de atendimento com bandeja de óculos e espelho, caixa ao fundo" loading="lazy"><figcaption><b>Mesa de atendimento.</b> Cliente sentado, com espelho e bandeja à mão</figcaption></figure>
+<figure><img src="caixa.jpg" alt="Balcão de caixa em madeira com tampo claro e parede azul" loading="lazy"><figcaption><b>Balcão de caixa.</b> Parede de fundo com a cor da marca e prateleiras de apoio</figcaption></figure>
+<figure class="q"><img src="circulacao.jpg" alt="Salão em ângulo com mesas, cadeiras e pendentes lineares" loading="lazy"><figcaption><b>Luz em camadas.</b> Pendentes sobre as mesas e spots voltados para o produto</figcaption></figure>
+</div></div></section>
+
+<style>
+.who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px}.who p+p{margin-top:16px}.who .rt{font-size:16px;color:var(--mute);margin-top:20px}
+.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(24px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:5px solid var(--blue)}
+.nums dd{font-size:clamp(44px,6vw,80px);font-weight:800;line-height:1;letter-spacing:-.02em}.nums dt{font-size:19px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+
+<section id="sobre"><div class="w who"><h2>A Stack nasceu dentro do varejo.</h2><div><p>Cada loja foi projetada por quem estava dentro da operação, e não por quem vendia um projeto. O sucesso de cada projeto sempre esteve ligado ao sucesso do negócio.</p><p>Por isso o nosso trabalho nunca termina na entrega.</p><p class="rt">Responsável técnico: arquiteto Laerte Yoshio Tamai, CAU A180843-5. São Paulo, SP.</p></div>
+<dl class="nums"><div><dd>+20</dd><dt>anos de varejo</dt></div><div><dd>+60</dd><dt>lojas projetadas</dt></div><div><dd>+25</dd><dt>cidades com lojas projetadas</dt></div></dl></div></section>
+
+<style>
+#contato .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(32px,6vw,96px)}
+#contato .info p{margin:20px 0}.mail{font-size:clamp(20px,2.2vw,26px);font-weight:700;overflow-wrap:anywhere;text-underline-offset:5px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}form label{font-weight:600;display:grid;gap:6px;align-content:start}.full{grid-column:1/-1}
+input:not([type=range]),select,textarea{width:100%;min-height:48px;padding:10px 12px;font:400 18px Blinker,Arial,sans-serif;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:0}textarea{min-height:120px;resize:vertical}
+form .btn{background:#fff;color:var(--ink);border-color:#fff}form .btn.o{background:transparent;color:#fff}#msg{min-height:1.5em;font-size:17px}
+footer{background:var(--ink);color:#fff;padding-block:36px}footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}footer p{font-size:16px}
+@media(max-width:860px){#contato .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contato" class="band"><div class="w">
+<div class="info"><h2>Conte sobre o seu negócio</h2><p>Diga onde fica, o tamanho aproximado e em que fase você está. Se já tiver fotos ou planta do imóvel, anexe ao e-mail.</p><a class="mail" href="mailto:contato@stackarquitetura.com.br">contato@stackarquitetura.com.br</a><p id="wt" hidden></p></div>
+<form id="f">
+<label for="n">Seu nome<input id="n" autocomplete="name"></label>
+<label for="c">Cidade<input id="c"></label>
+<label for="s">Ramo do negócio<input id="s"></label>
+<label for="a">Área aproximada (m²)<input id="a" inputmode="decimal"></label>
+<label for="p" class="full">O que você procura<select id="p"><option>Conceito de loja</option><option>Protótipo ou unidade piloto</option><option>Manual de padrões arquitetônicos</option><option>Manual de implantação</option><option>Ainda não sei</option></select></label>
+<label for="t" class="full">Conte mais<textarea id="t"></textarea></label>
+<div class="acts full"><a class="btn" id="em" href="mailto:contato@stackarquitetura.com.br">Escrever o e-mail</a><a class="btn" id="wa" hidden target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn o" type="button" id="cp">Copiar mensagem</button></div>
+<p id="msg" class="full" role="status">O botão abre o seu programa de e-mail com a mensagem pronta. Este site não guarda seus dados.</p>
+</form></div></section>
+</main>
+<footer><div class="w"><a class="logo" href="#topo" aria-label="Voltar ao início"><svg viewBox="0 0 275 275" aria-hidden="true"><use href="#sym"/></svg><i></i></a><p>Stack Arquitetura Ltda, São Paulo, SP</p></div></footer>
+<script>
+{
+// Número do WhatsApp da Stack: só dígitos, com 55 e DDD. Vazio = botão escondido.
+const WHATS='5511917394404';
+const MAIL='contato@stackarquitetura.com.br';
+const $=i=>document.getElementById(i);
+const parts=$('sym').getAttribute('d').match(/M[^Z]*Z/g);
+$('clips').innerHTML=parts.map((d,i)=>`<clipPath id="k${i}"><path d="${d}"/></clipPath>`).join('');
+$('mods').innerHTML=parts.map((d,i)=>`<g style="animation-delay:${(2-(i/3|0))*.16+(i%3)*.06}s"><image href="hero.jpg" width="275" height="275" preserveAspectRatio="xMidYMid slice" clip-path="url(#k${i})"/></g>`).join('');
+// etapas: o símbolo vai sendo montado a cada etapa
+const S=[
+['Conceito de loja','Estudamos a operação por dentro e desenhamos o espaço que ela pede.',['Imersão na operação','Estudo de layout e imagens 3D','Estimativa de investimento']],
+['Protótipo','A primeira unidade é construída e ajustada com a operação funcionando.',['Projeto executivo','Acompanhamento da obra','Ajustes depois da inauguração']],
+['Manual de padrões','O que funcionou vira regra: a aparência e as características de cada unidade.',['Layout, materiais e cores','Mobiliário e expositores','Iluminação e fachada']],
+['Manual de implantação','Cada nova unidade abre com o conceito pronto, só aplicado ao imóvel.',['Passo a passo de implantação','Variações por tamanho de unidade','Layout de cada nova unidade']],
+['Nova versão','O negócio muda, e o conceito evolui com ele. O ciclo recomeça.',['Novos produtos','Novas formas de vender','Novos formatos de unidade']]];
+let k=0;
+const sym=n=>`<svg viewBox="0 0 275 275" aria-hidden="true">${parts.map((d,i)=>`<path d="${d}"${(8-i)<n?' class="on"':''}/>`).join('')}</svg>`;
+$('tabs').innerHTML=S.map((s,i)=>`<button type="button" role="tab" id="tb${i}" aria-controls="stage" aria-label="${s[0]}"><span class="n">${i+1}</span><span class="l">${s[0]}</span></button>`).join('');
+function go(n){
+ k=Math.max(0,Math.min(S.length-1,n));const s=S[k];
+ [...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-selected',i==k);b.classList.toggle('done',i<k);b.tabIndex=i==k?0:-1});
+ $('stage').innerHTML=sym([2,4,6,8,9][k])+`<div class="txt"><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ $('prev').disabled=k==0;$('next').textContent=k==S.length-1?'Falar com a Stack':'Próxima etapa';
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('tabs').children].indexOf(b))};
+$('tabs').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){go(k+(e.key=='ArrowRight'?1:-1));$('tb'+k).focus()}};
+$('prev').onclick=()=>go(k-1);
+$('next').onclick=()=>{if(k==S.length-1)$('contato').scrollIntoView({behavior:'smooth'});else go(k+1)};
+go(0);
+
+
+function text(){const v=i=>$(i).value.trim(),L=[['Nome','n'],['Cidade','c'],['Ramo','s'],['Área aproximada','a'],['Interesse','p']].filter(x=>v(x[1])).map(x=>x[0]+': '+v(x[1])+(x[1]=='a'?' m²':''));return 'Olá, Stack. Quero falar sobre um projeto.\n\n'+L.join('\n')+(v('t')?'\n\n'+v('t'):'')}
+function links(){const t=encodeURIComponent(text());$('em').href=`mailto:${MAIL}?subject=${encodeURIComponent('Projeto')}&body=${t}`;if(WHATS)$('wa').href=`https://wa.me/${WHATS}?text=${t}`}
+if(WHATS){$('wa').hidden=false;$('wt').hidden=false;$('wt').textContent='WhatsApp: +55 11 91739-4404'}
+$('f').oninput=links;$('f').onsubmit=e=>e.preventDefault();links();
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='Mensagem copiada. Cole em um e-mail para '+MAIL+'.'}catch{$('msg').textContent='Não foi possível copiar. Escreva para '+MAIL+'.'}};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// Loja genérica em desenho de linha (medidas em cm), montada conforme a rolagem
+const cv=document.getElementById('pc'),pin=document.querySelector('#peca .pin');
+if(window.THREE&&cv&&pin){
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-50000,50000);
+const UB=new T.BoxGeometry(1,1,1);UB.translate(0,.5,0);const UE=new T.EdgesGeometry(UB);
+const OAK='#d8b88c',WH='#f6f5f2',BL='#2a7ec9',DK='#1a629f',GR='#8b949a',LT='#fff1c4',FL='#e9ecee';
+function lay(W,D){
+ const L={},n={e:0,m:0},b=(k,cx,cz,sx,sz,sy,y,c,o,t)=>{L[k]={cx,cz,sx,sz,sy,y,c,o,t}};
+ const Lz=D-400,z0=-80;
+ b('floor',0,-D/2,W+30,D+15,6,-6,FL,0,'floor');
+ b('zL',-W/2+45,z0-Lz/2,90,Lz,1,0,'#cfe2f4',0,'zone');b('zR',W/2-45,z0-Lz/2,90,Lz,1,0,'#cfe2f4',0,'zone');
+ b('zA',0,z0-Lz/2,W-280,Lz,1,0,'#f1e4cf',0,'zone');b('zC',0,-(D-160),W-120,240,1,0,'#dde4ea',0,'zone');
+ b('wL',-W/2-7,-D/2,15,D,300,0,WH,0,'wall');b('wR',W/2+7,-D/2,15,D,40,0,WH,.02,'wall');b('wB',0,-D-7,W+30,15,300,0,BL,.04,'wall');
+ b('fL',-W/2+15,-8,30,16,300,0,DK,.08,'wall');b('fR',W/2-15,-8,30,16,300,0,DK,.08,'wall');
+ const ne=Math.max(2,Math.floor(Lz/125)),st=Lz/ne;
+ for(let i=0;i<ne;i++){const cz=z0-st*(i+.5),o=.14+i*.025;
+  b('eL'+i,-W/2+23,cz,45,100,210,0,OAK,o,'f');b('pL'+i,-W/2+47,cz,4,88,120,70,LT,o,'f');
+  b('eR'+i,W/2-23,cz,45,100,210,0,OAK,o+.012,'f');b('pR'+i,W/2-47,cz,4,88,120,70,LT,o+.012,'f');n.e+=2}
+ const cols=W>=560?2:1,xs=cols==2?[-W*.19,W*.19]:[0],rows=Math.max(1,Math.floor((Lz-40)/240)),sr=Lz/rows;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=xs[c],cz=z0-sr*(r+.5),o=.5+(r*cols+c)*.03,k=r+'_'+c;
+  b('m'+k,x,cz,60,120,75,0,OAK,o,'f');b('a'+k,x-58,cz-32,42,42,46,0,GR,o+.01,'f');b('b'+k,x-58,cz+32,42,42,46,0,GR,o+.01,'f');b('c'+k,x+58,cz,42,42,46,0,GR,o+.015,'f');n.m++}
+ for(let r=0;r<rows;r++)b('pd'+r,0,z0-sr*(r+.5),Math.min(W*.62,360),5,4,235,'#3a3d40',.86,'f');
+ const cw=Math.min(320,W-200);b('cx',0,-(D-175),cw,60,100,0,OAK,.78,'f');b('ct',0,-(D-175),cw+10,66,4,100,WH,.79,'f');
+ b('s1',-W/4,-D+14,W*.28,24,3,150,OAK,.8,'f');b('s2',W/4,-D+14,W*.28,24,3,150,OAK,.8,'f');
+ b('fb',0,-8,W,16,55,245,DK,.9,'wall');
+ return {L,W,D,n};
+}
+// a loja do conceito e as novas unidades, cada uma em outro imóvel
+const U=[[650,1150,0,0,0],[470,1450,1150,0,.8],[820,900,0,-1650,.84],[560,1750,1150,-1900,.88]].map(([w,d,x,z,ts])=>({...lay(w,d),x,z,ts}));
+const A=U[0],items=[];
+U.forEach((u,ui)=>{for(const k in u.L){const p=u.L[k],fm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),lm=new T.LineBasicMaterial({color:0x0a0a0a,transparent:true}),g=new T.Group();g.add(new T.Mesh(UB,fm));g.add(new T.LineSegments(UE,lm));S.add(g);items.push({u,ui,p,g,fm,lm})}});
+// cotas do Manual de padrões (só na loja do conceito)
+const DM=new T.LineBasicMaterial({color:'#1a629f',transparent:true,opacity:0}),dpos=[],dims=[],cvb=cv.parentNode;
+function dim(a,b,tk,txt){const A3=new T.Vector3(...a),B3=new T.Vector3(...b),K=new T.Vector3(...tk);
+ for(const[p,q]of[[A3,B3],[A3.clone().sub(K),A3.clone().add(K)],[B3.clone().sub(K),B3.clone().add(K)]])dpos.push(p.x,p.y,p.z,q.x,q.y,q.z);
+ const el=document.createElement('span');el.className='dim';el.textContent=txt;cvb.appendChild(el);dims.push([el,A3.clone().add(B3).multiplyScalar(.5)])}
+{const L=A.L,m=v=>(v/100).toFixed(2).replace('.',',')+' m',e=L.eR2,t0=L.m0_0;
+ dim([-A.W/2,340,-A.D-8],[A.W/2,340,-A.D-8],[0,18,0],m(A.W));
+ dim([A.W/2+45,60,0],[A.W/2+45,60,-A.D],[18,0,0],m(A.D));
+ dim([e.cx-e.sx/2-18,0,e.cz+e.sz/2+15],[e.cx-e.sx/2-18,e.sy,e.cz+e.sz/2+15],[15,0,0],m(e.sy));
+ dim([t0.cx+t0.sx/2+12,t0.sy+12,t0.cz+t0.sz/2],[t0.cx+t0.sx/2+12,t0.sy+12,t0.cz-t0.sz/2],[12,0,0],m(t0.sz));
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(dpos,3));S.add(new T.LineSegments(g,DM));}
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2,mix=(a,b,f)=>a+(b-a)*f;
+const WC=new T.Color('#ffffff'),tc=new T.Color(),V=new T.Vector3();
+const offW=new T.Vector3(1700,1900,1350),offP=new T.Vector3(300,2600,1300);let off=offW,pad=1.06;
+const P=[['Conceito de loja','A operação vira planta: onde expor, onde atender e onde fechar a venda.'],['Protótipo','O espaço ganha forma, peça por peça, até a loja acender.'],['Manual de padrões','Cada elemento fica especificado: medida, material, cor e luz.'],['Manual de implantação','Outros imóveis, o mesmo conceito. Cada nova unidade abre com tudo pronto.']];
+const labs=[['l0','eL1'],['l1','m1_1'],['l2','cx'],['l3','fb']].map(([i,k])=>[document.getElementById(i),k]);
+const $p=i=>document.getElementById(i),segs=[...$p('pph').children],dts=[...document.querySelectorAll('#peca dt')];
+let t=-1,W=0,H=0,ask=false,bA,bU;
+// caixa de enquadramento (no espaço da câmera) de um grupo de lojas
+function box(list){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const u of list)for(const X of[-u.W/2-20,u.W/2+20])for(const Y of[0,300])for(const Z of[25,-u.D-25]){V.set(u.x+X,Y,u.z+Z).applyMatrix4(cam.matrixWorldInverse);x0=Math.min(x0,V.x);x1=Math.max(x1,V.x);y0=Math.min(y0,V.y);y1=Math.max(y1,V.y)}return[x0,x1,y0,y1]}
+function size(){
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;W=w;H=h;R.setSize(w,h,false);
+ off=w/h<.9?offP:offW;pad=w/h<.9?1.02:1.06;
+ cam.position.copy(off);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+ bA=box([A]);bU=box(U);
+}
+function frame(f){
+ const b=bA.map((v,i)=>mix(v,bU[i],f));let cw=(b[1]-b[0])*pad,ch=(b[3]-b[2])*(pad+.04);const a=W/H;if(cw/ch<a)cw=ch*a;else ch=cw/a;
+ const mx=(b[0]+b[1])/2,my=(b[2]+b[3])/2;cam.left=mx-cw/2;cam.right=mx+cw/2;cam.top=my+ch/2;cam.bottom=my-ch/2;cam.updateProjectionMatrix();
+}
+function draw(){
+ ask=false;const r=pin.getBoundingClientRect(),span=r.height-window.innerHeight;
+ const nt=span>0?cl(-r.top/span):0;
+ if(nt===t&&W===cv.clientWidth&&H===cv.clientHeight)return;
+ if(W!==cv.clientWidth||H!==cv.clientHeight)size();if(!W)return;
+ t=nt;const f=ease(cl((t-.78)/.14)),c=cl((t-.5)/.08);frame(f);
+ for(const it of items){
+  const p=it.p,u=it.u;let ap;
+  if(it.ui==0)ap=p.t=='floor'?1:p.t=='zone'?cl(t/.1)*(1-cl((t-.42)/.08)):cl((t-.18-p.o*.3)/.06);
+  else ap=p.t=='zone'?0:cl((t-u.ts-p.o*.06)/.035);
+  it.g.visible=ap>.01;if(!it.g.visible)continue;
+  const rise=p.t=='wall'?ap:1,drop=p.t=='f'?(1-ap)*380:0;
+  it.g.position.set(u.x+p.cx,p.y+drop,u.z+p.cz);it.g.scale.set(p.sx,Math.max(.01,p.sy*rise),p.sz);
+  it.fm.opacity=p.t=='zone'?ap*.9:ap;it.lm.opacity=p.t=='zone'?ap*.35:ap;
+  if(p.t=='zone'||p.t=='floor')it.fm.color.set(p.c);else it.fm.color.copy(WC).lerp(tc.set(p.c),it.ui?1:c);
+ }
+ const lo=cl((t-.6)/.05)*(1-cl((t-.75)/.03));DM.opacity=lo;
+ R.render(S,cam);
+ for(const[el,p]of dims){V.copy(p).project(cam);el.style.opacity=lo;el.style.transform=`translate(${(V.x+1)/2*W}px,${(1-V.y)/2*H}px) translate(-50%,-50%)`}
+ for(const[el,k]of labs){const p=A.L[k],dn=k=='fb';V.set(p.cx,dn?0:p.y+p.sy,p.cz).project(cam);el.style.opacity=lo;el.style.transform=`translate(${(V.x+1)/2*W}px,${(1-V.y)/2*H}px) translate(-50%,${dn?'40%':'-130%'})`}
+ const ph=t<.2?0:t<.58?1:t<.78?2:3;$p('pt').textContent=P[ph][0];$p('pcap').textContent=P[ph][1];segs.forEach((s,i)=>s.classList.toggle('on',i<=ph));
+ if(ph<3){$p('pa').textContent=Math.round(A.W*A.D/1e4);$p('pe').textContent=A.n.e;$p('pm').textContent=A.n.m;['m² de loja','expositores','mesas'].forEach((x,i)=>dts[i]&&(dts[i].textContent=x))}
+ else{const on=U.filter(u=>t>=u.ts);$p('pa').textContent=on.length;$p('pe').textContent=on.reduce((s,u)=>s+Math.round(u.W*u.D/1e4),0);$p('pm').textContent=on.reduce((s,u)=>s+u.n.e,0);['lojas','m² no total','expositores'].forEach((x,i)=>dts[i]&&(dts[i].textContent=x))}
+}
+const go=()=>{if(!ask){ask=true;requestAnimationFrame(draw)}};
+addEventListener('scroll',go,{passive:true});
+const rz=new ResizeObserver(()=>{W=0;go()});rz.observe(cv);
+size();draw();
+}
+}
+</script>
+</body></html>
