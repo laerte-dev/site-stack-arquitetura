@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stack Arquitetura</title>
-<meta name="description" content="Projetamos máquinas de negócio: arquitetura para negócios em crescimento, com um conceito que evolui junto com eles.">
+<title>Stack Arquitetura | Arquitetura para lojas e redes em expansão</title>
+<meta name="description" content="Projetamos máquinas de negócio: conceito de loja, protótipo e manuais para lojas e redes em expansão. +60 lojas projetadas em +25 cidades.">
+<link rel="canonical" href="https://stackarquitetura.com.br/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://stackarquitetura.com.br/">
+<meta property="og:title" content="Stack Arquitetura: projetamos máquinas de negócio">
+<meta property="og:description" content="Arquitetura para lojas e redes em expansão. O conceito evolui junto com o seu negócio.">
+<meta property="og:image" content="https://stackarquitetura.com.br/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Blinker;font-weight:400;font-display:swap;src:url(blinker-400.woff2) format("woff2")}
 @font-face{font-family:Blinker;font-weight:600;font-display:swap;src:url(blinker-600.woff2) format("woff2")}
@@ -35,7 +47,7 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:12px
 .logo svg{width:46px;height:46px;fill:var(--blue);flex:none}
 .logo i{width:110px;height:46px;background:currentColor;-webkit-mask:url(wordmark.png) center/contain no-repeat;mask:url(wordmark.png) center/contain no-repeat}
 nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.hero{padding-block:clamp(16px,3vw,40px) clamp(56px,7vw,96px)}
+.hero{padding-block:clamp(16px,3vw,40px) clamp(40px,5vw,64px)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
 .hero p{font-size:21px;margin:24px 0 32px;max-width:40ch;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -51,7 +63,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items
 <div class="hero"><div class="w">
 <div>
 <h1>Projetamos máquinas de negócio.</h1>
-<p>E fazemos o conceito evoluir junto com o seu negócio.</p>
+<p>Arquitetura para lojas e redes em expansão. O conceito evolui junto com o seu negócio.</p>
 <div class="acts"><a class="btn" href="#contato">Falar sobre o meu negócio</a><a class="btn o" href="#projetos">Ver um projeto</a></div>
 </div>
 <svg class="mark" viewBox="0 0 275 275" role="img" aria-label="Interior de loja com expositores iluminados, visto através do símbolo da Stack">
@@ -59,37 +71,32 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items
 </div></div>
 
 <style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(12px,3vw,32px);padding-block:clamp(24px,3vw,36px) clamp(40px,5vw,64px);border-top:5px solid var(--blue)}
+.nums dd{font-size:clamp(38px,6vw,80px);font-weight:800;line-height:1;letter-spacing:-.02em}.nums dt{font-size:clamp(16px,1.6vw,19px);line-height:1.25;color:var(--mute);margin-top:6px}
+</style>
+<div class="w"><dl class="nums"><div><dd>+20</dd><dt>anos de varejo</dt></div><div><dd>+60</dd><dt>lojas projetadas</dt></div><div><dd>+25</dd><dt>cidades com lojas projetadas</dt></div></dl></div>
+
+<style>
 #metodo{background:var(--oak)}
-#metodo .top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-bottom:clamp(40px,6vw,72px)}
+#metodo .top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
 #metodo h3{margin-bottom:8px}
-.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.cyc li{background:#fff;border:2px solid var(--ink);padding:18px 18px 20px;position:relative}
-.cyc b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}.cyc span{font-size:17px;color:var(--mute);line-height:1.35;display:block}
-.cyc li:not(:last-child)::after{content:"";position:absolute;right:-27px;top:calc(50% - 7px);border:7px solid transparent;border-left:11px solid var(--ink)}
-.back{margin:0 12.5%;height:52px;border:2px solid var(--ink);border-top:0;position:relative}
-.back::before{content:"";position:absolute;left:-9px;top:-14px;border:7px solid transparent;border-bottom:11px solid var(--ink)}
-.back span{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:var(--oak);padding:0 14px;font-weight:700;white-space:nowrap}
-.lead{font-size:21px;font-weight:700;margin-bottom:28px;max-width:46ch}
 @media(max-width:860px){#metodo .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.cyc{grid-template-columns:minmax(0,1fr);gap:26px}.cyc li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;border:7px solid transparent;border-top:11px solid var(--ink)}.back{margin:26px 0 0;height:auto;border:2px dashed var(--ink);padding:12px;text-align:center}.back::before{display:none}.back span{position:static;transform:none;background:none;padding:0;white-space:normal}}
 </style>
 <section id="metodo"><div class="w">
 <div class="top"><h2>Entendemos para projetar. E projetamos para entender.</h2><div><h3>Imersão na operação</h3><p>Estudamos o que você oferece, como atende, como vende e quem é o cliente antes de desenhar.</p></div><div><h3>Projeto com finalidade</h3><p>Cada decisão de layout responde a uma meta do negócio, não a um gosto.</p></div><div><h3>Tecnologia a favor</h3><p>Processos digitais encurtam prazos e reduzem o custo do projeto.</p></div></div>
-<p class="lead">O negócio muda. O conceito evolui com ele.</p><p style="margin:-16px 0 32px">Novos produtos, novas formas de vender, novos formatos de unidade. Acompanhamos o negócio ao longo do tempo e criamos cada nova versão do conceito.</p><ol class="cyc" aria-label="Ciclo do conceito"><li><b>Conceito de loja</b><span>A ideia e o modelo da unidade</span></li><li><b>Protótipo</b><span>A primeira unidade construída e ajustada</span></li><li><b>Manual de padrões</b><span>O que funcionou vira regra</span></li><li><b>Manual de implantação</b><span>Cada nova unidade abre pronta</span></li></ol>
-<div class="back"><span>Cada volta gera uma nova versão do conceito</span></div>
 </div></section>
 
 <style>
 .srv h3 small{display:block;font-size:17px;font-weight:600;font-style:italic;color:var(--mute);margin-top:6px}
 .srv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px clamp(24px,4vw,64px);padding-block:36px;border-top:2px solid var(--ink)}
-#servicos h2{margin-bottom:clamp(32px,5vw,64px);max-width:18ch}
+#servicos h2{margin-bottom:20px;max-width:18ch}#servicos .in{font-size:21px;margin-bottom:clamp(32px,5vw,56px)}
 .srv li{padding-left:22px;position:relative;margin-bottom:6px}.srv li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--blue)}
 .srv:nth-of-type(3n+2) li::before{border-radius:10px 0 0 0}.srv:nth-of-type(3n) li::before{border-radius:0 0 10px 0}
 @media(max-width:860px){.srv{grid-template-columns:minmax(0,1fr)}}
 #servicos{background:var(--fog)}
 </style>
 <section id="servicos"><div class="w">
-<h2>O que a Stack oferece</h2><p style="margin:-40px 0 clamp(32px,5vw,56px);font-size:21px">Quatro entregas, do conceito a cada nova abertura. Em todas, cada decisão passa por uma pergunta: quanto isso devolve ao negócio?</p>
+<h2>O que a Stack oferece</h2><p class="in">Quatro entregas, do conceito a cada nova abertura. Em todas, cada decisão passa por uma pergunta: quanto isso devolve ao negócio? Já tem uma unidade que funciona? Entramos na etapa certa.</p>
 <div class="srv"><h3>Conceito de loja<small>Store concept</small></h3><p>A ideia e o modelo da unidade: como ela funciona, o que transmite ao cliente e como o espaço se organiza para vender e atender. Inclui a estimativa de investimento.</p></div>
 <div class="srv"><h3>Protótipo ou unidade piloto</h3><p>A primeira unidade construída do conceito. Projetamos a partir da operação e das medidas do imóvel, acompanhamos a obra e ajustamos depois da inauguração, antes de repetir o modelo.</p></div>
 <div class="srv"><h3>Manual de padrões arquitetônicos<small>Store design guidelines</small></h3><p>O documento que define a aparência e as características da unidade: layout, materiais, cores, mobiliário e expositores, iluminação e fachada.</p></div>
@@ -98,7 +105,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items
 
 <style>
 #peca{padding-block:0;background:#fff}
-#peca .pin{height:340vh;position:relative}
+#peca .pin{height:400vh;position:relative}
 #peca .st{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:clamp(24px,4vw,64px)}
 #peca .cv{position:relative;overflow:hidden}#peca canvas{width:100%;height:min(86vh,760px);display:block}
 #peca .lab{position:absolute;left:0;top:0;font:700 15px/1.2 Blinker,Arial,sans-serif;background:var(--ink);color:#fff;padding:4px 9px;white-space:nowrap;pointer-events:none;opacity:0}
@@ -109,30 +116,10 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items
 #peca dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;max-width:420px}#peca dd{font-size:38px;font-weight:800;line-height:1}#peca dt{font-size:15px;line-height:1.2;color:var(--mute);margin-top:4px}
 @media(max-width:860px){#peca .st{grid-template-columns:minmax(0,1fr);align-content:center;gap:4px}#peca h2{font-size:28px;margin-bottom:12px}#peca h3{font-size:22px}#peca canvas{height:64svh}#peca .ph{margin-bottom:10px}#peca .cv{margin-inline:calc(-1*clamp(16px,4vw,48px))}#peca dl{display:none}#peca p{min-height:0}#peca .lab{font-size:13px}}
 </style>
-<section id="peca"><div class="pin"><div class="st w">
-<div><h2>Do conceito à expansão</h2><div class="ph" id="pph"><i></i><i></i><i></i><i></i></div><h3 id="pt">Conceito de loja</h3><p id="pcap">Role a página e veja a loja ser montada.</p><dl><div><dd id="pa">75</dd><dt>m² de loja</dt></div><div><dd id="pe">12</dd><dt>expositores</dt></div><div><dd id="pm">4</dd><dt>mesas</dt></div></dl></div>
-<div class="cv"><canvas id="pc" role="img" aria-label="Desenho de uma loja que se monta conforme a página rola: planta, paredes, móveis e cores, e por fim a mesma loja reorganizada num imóvel de outro tamanho"></canvas><span class="lab" id="l0"><i style="background:#d8b88c"></i>Expositor</span><span class="lab" id="l1"><i style="background:#d8b88c"></i>Mesa de atendimento</span><span class="lab" id="l2"><i style="background:#f6f5f2"></i>Caixa</span><span class="lab" id="l3"><i style="background:#1a629f"></i>Fachada</span></div>
+<section id="peca" hidden><div class="pin"><div class="st w">
+<div><h2>Do conceito à expansão</h2><div class="ph" id="pph"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pt">Conceito de loja</h3><p id="pcap">Role a página e veja a loja ser montada.</p><dl><div><dd id="pa">75</dd><dt>m² de loja</dt></div><div><dd id="pe">12</dd><dt>expositores</dt></div><div><dd id="pm">4</dd><dt>mesas</dt></div></dl></div>
+<div class="cv"><canvas id="pc" role="img" aria-label="Desenho de uma loja que se monta conforme a página rola: planta, paredes, móveis e cores, depois outras unidades em imóveis diferentes e, por fim, todas com uma nova versão do conceito"></canvas><span class="lab" id="l0"><i style="background:#d8b88c"></i>Expositor</span><span class="lab" id="l1"><i style="background:#d8b88c"></i>Mesa de atendimento</span><span class="lab" id="l2"><i style="background:#f6f5f2"></i>Caixa</span><span class="lab" id="l3"><i style="background:#1a629f"></i>Fachada</span></div>
 </div></div></section>
-
-<style>
-#processo .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:40px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:clamp(28px,4vw,48px)}
-.tabs button{min-height:56px;padding:12px 4px 0;font:700 19px/1.2 Blinker,Arial,sans-serif;color:#fff;background:transparent;border:0;border-top:5px solid rgba(255,255,255,.3);text-align:left;cursor:pointer}
-.tabs button.done{border-top-color:var(--oak)}.tabs button[aria-selected=true]{border-top-color:#fff}.tabs .n{opacity:.7;margin-right:6px}
-.stage{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:280px}
-.stage svg{width:100%;max-width:240px;fill:rgba(255,255,255,.18)}.stage .on{fill:#fff}.stage .txt{animation:in .35s ease-out}
-.stage h3{font-size:clamp(30px,3.4vw,44px);font-weight:800}.stage p{font-size:21px;margin:12px 0 20px}
-.stage li{padding-left:22px;position:relative;margin-bottom:6px}.stage li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--oak)}
-.nav2{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.nav2 .btn{background:#fff;color:var(--ink);border-color:#fff}.nav2 .btn.o{background:transparent;color:#fff}.nav2 .btn:disabled{opacity:.35;cursor:default}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-@media(max-width:860px){#processo .top,.stage{grid-template-columns:minmax(0,1fr)}.stage svg{max-width:120px}.tabs .l{display:none}.tabs .n{opacity:1;font-size:22px}}
-</style>
-<section id="processo" class="band"><div class="w">
-<div class="top"><h2>Como trabalhamos</h2><p>Do estudo da operação a cada nova unidade aberta, e depois seguimos juntos. Já tem uma unidade que funciona? Entramos na etapa certa.</p></div>
-<div class="tabs" role="tablist" aria-label="Etapas" id="tabs"></div>
-<div class="stage" id="stage" role="tabpanel" aria-live="polite"><div class="txt"><h3>Conceito de loja</h3><p>Estudamos a operação por dentro e desenhamos o espaço que ela pede.</p></div></div>
-<div class="nav2"><button class="btn o" type="button" id="prev">Anterior</button><button class="btn" type="button" id="next">Próxima etapa</button></div>
-</div></section>
 
 <style>
 #projetos .top{display:flex;flex-wrap:wrap;gap:16px 64px;justify-content:space-between;align-items:end;margin-bottom:40px}#projetos .top p{max-width:46ch;color:var(--mute)}
@@ -153,13 +140,10 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:inline-flex;align-items
 
 <style>
 .who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px}.who p+p{margin-top:16px}.who .rt{font-size:16px;color:var(--mute);margin-top:20px}
-.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(24px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:5px solid var(--blue)}
-.nums dd{font-size:clamp(44px,6vw,80px);font-weight:800;line-height:1;letter-spacing:-.02em}.nums dt{font-size:19px;color:var(--mute);margin-top:6px}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<section id="sobre"><div class="w who"><h2>A Stack nasceu dentro do varejo.</h2><div><p>Cada loja foi projetada por quem estava dentro da operação, e não por quem vendia um projeto. O sucesso de cada projeto sempre esteve ligado ao sucesso do negócio.</p><p>Por isso o nosso trabalho nunca termina na entrega.</p><p class="rt">Responsável técnico: arquiteto Laerte Yoshio Tamai, CAU A180843-5. São Paulo, SP.</p></div>
-<dl class="nums"><div><dd>+20</dd><dt>anos de varejo</dt></div><div><dd>+60</dd><dt>lojas projetadas</dt></div><div><dd>+25</dd><dt>cidades com lojas projetadas</dt></div></dl></div></section>
+<section id="sobre"><div class="w who"><h2>A Stack nasceu dentro do varejo.</h2><div><p>Cada loja foi projetada por quem estava dentro da operação, e não por quem vendia um projeto. O sucesso de cada projeto sempre esteve ligado ao sucesso do negócio.</p><p>Por isso o nosso trabalho nunca termina na entrega.</p><p class="rt">Responsável técnico: arquiteto Laerte Yoshio Tamai, CAU A180843-5. São Paulo, SP.</p></div></div></section>
 
 <style>
 #contato .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(32px,6vw,96px)}
@@ -171,7 +155,7 @@ footer{background:var(--ink);color:#fff;padding-block:36px}footer .w{display:fle
 @media(max-width:860px){#contato .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contato" class="band"><div class="w">
-<div class="info"><h2>Conte sobre o seu negócio</h2><p>Diga onde fica, o tamanho aproximado e em que fase você está. Se já tiver fotos ou planta do imóvel, anexe ao e-mail.</p><a class="mail" href="mailto:contato@stackarquitetura.com.br">contato@stackarquitetura.com.br</a><p id="wt" hidden></p></div>
+<div class="info"><h2>Conte sobre o seu negócio</h2><p>Diga onde fica, o tamanho aproximado e em que fase você está. Se já tiver fotos ou planta do imóvel, mande junto na conversa.</p><p><a class="mail" href="https://wa.me/5511917394404" target="_blank" rel="noopener">WhatsApp +55 11 91739-4404</a></p><p><a class="mail" href="mailto:contato@stackarquitetura.com.br">contato@stackarquitetura.com.br</a></p></div>
 <form id="f">
 <label for="n">Seu nome<input id="n" autocomplete="name"></label>
 <label for="c">Cidade<input id="c"></label>
@@ -179,57 +163,36 @@ footer{background:var(--ink);color:#fff;padding-block:36px}footer .w{display:fle
 <label for="a">Área aproximada (m²)<input id="a" inputmode="decimal"></label>
 <label for="p" class="full">O que você procura<select id="p"><option>Conceito de loja</option><option>Protótipo ou unidade piloto</option><option>Manual de padrões arquitetônicos</option><option>Manual de implantação</option><option>Ainda não sei</option></select></label>
 <label for="t" class="full">Conte mais<textarea id="t"></textarea></label>
-<div class="acts full"><a class="btn" id="em" href="mailto:contato@stackarquitetura.com.br">Escrever o e-mail</a><a class="btn" id="wa" hidden target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn o" type="button" id="cp">Copiar mensagem</button></div>
-<p id="msg" class="full" role="status">O botão abre o seu programa de e-mail com a mensagem pronta. Este site não guarda seus dados.</p>
+<div class="acts full"><a class="btn" id="wa" href="https://wa.me/5511917394404" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><a class="btn o" id="em" href="mailto:contato@stackarquitetura.com.br">Prefiro e-mail</a></div>
+<p id="msg" class="full">A conversa abre com a mensagem pronta, e você revisa antes de enviar. Este site não guarda seus dados.</p>
 </form></div></section>
 </main>
 <footer><div class="w"><a class="logo" href="#topo" aria-label="Voltar ao início"><svg viewBox="0 0 275 275" aria-hidden="true"><use href="#sym"/></svg><i></i></a><p>Stack Arquitetura Ltda, São Paulo, SP</p></div></footer>
 <script>
 {
-// Número do WhatsApp da Stack: só dígitos, com 55 e DDD. Vazio = botão escondido.
+// Número do WhatsApp da Stack: só dígitos, com 55 e DDD.
 const WHATS='5511917394404';
 const MAIL='contato@stackarquitetura.com.br';
 const $=i=>document.getElementById(i);
 const parts=$('sym').getAttribute('d').match(/M[^Z]*Z/g);
 $('clips').innerHTML=parts.map((d,i)=>`<clipPath id="k${i}"><path d="${d}"/></clipPath>`).join('');
 $('mods').innerHTML=parts.map((d,i)=>`<g style="animation-delay:${(2-(i/3|0))*.16+(i%3)*.06}s"><image href="hero.jpg" width="275" height="275" preserveAspectRatio="xMidYMid slice" clip-path="url(#k${i})"/></g>`).join('');
-// etapas: o símbolo vai sendo montado a cada etapa
-const S=[
-['Conceito de loja','Estudamos a operação por dentro e desenhamos o espaço que ela pede.',['Imersão na operação','Estudo de layout e imagens 3D','Estimativa de investimento']],
-['Protótipo','A primeira unidade é construída e ajustada com a operação funcionando.',['Projeto executivo','Acompanhamento da obra','Ajustes depois da inauguração']],
-['Manual de padrões','O que funcionou vira regra: a aparência e as características de cada unidade.',['Layout, materiais e cores','Mobiliário e expositores','Iluminação e fachada']],
-['Manual de implantação','Cada nova unidade abre com o conceito pronto, só aplicado ao imóvel.',['Passo a passo de implantação','Variações por tamanho de unidade','Layout de cada nova unidade']],
-['Nova versão','O negócio muda, e o conceito evolui com ele. O ciclo recomeça.',['Novos produtos','Novas formas de vender','Novos formatos de unidade']]];
-let k=0;
-const sym=n=>`<svg viewBox="0 0 275 275" aria-hidden="true">${parts.map((d,i)=>`<path d="${d}"${(8-i)<n?' class="on"':''}/>`).join('')}</svg>`;
-$('tabs').innerHTML=S.map((s,i)=>`<button type="button" role="tab" id="tb${i}" aria-controls="stage" aria-label="${s[0]}"><span class="n">${i+1}</span><span class="l">${s[0]}</span></button>`).join('');
-function go(n){
- k=Math.max(0,Math.min(S.length-1,n));const s=S[k];
- [...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-selected',i==k);b.classList.toggle('done',i<k);b.tabIndex=i==k?0:-1});
- $('stage').innerHTML=sym([2,4,6,8,9][k])+`<div class="txt"><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
- $('prev').disabled=k==0;$('next').textContent=k==S.length-1?'Falar com a Stack':'Próxima etapa';
-}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('tabs').children].indexOf(b))};
-$('tabs').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){go(k+(e.key=='ArrowRight'?1:-1));$('tb'+k).focus()}};
-$('prev').onclick=()=>go(k-1);
-$('next').onclick=()=>{if(k==S.length-1)$('contato').scrollIntoView({behavior:'smooth'});else go(k+1)};
-go(0);
-
 
 function text(){const v=i=>$(i).value.trim(),L=[['Nome','n'],['Cidade','c'],['Ramo','s'],['Área aproximada','a'],['Interesse','p']].filter(x=>v(x[1])).map(x=>x[0]+': '+v(x[1])+(x[1]=='a'?' m²':''));return 'Olá, Stack. Quero falar sobre um projeto.\n\n'+L.join('\n')+(v('t')?'\n\n'+v('t'):'')}
-function links(){const t=encodeURIComponent(text());$('em').href=`mailto:${MAIL}?subject=${encodeURIComponent('Projeto')}&body=${t}`;if(WHATS)$('wa').href=`https://wa.me/${WHATS}?text=${t}`}
-if(WHATS){$('wa').hidden=false;$('wt').hidden=false;$('wt').textContent='WhatsApp: +55 11 91739-4404'}
+function links(){const t=encodeURIComponent(text());$('em').href=`mailto:${MAIL}?subject=${encodeURIComponent('Projeto')}&body=${t}`;$('wa').href=`https://wa.me/${WHATS}?text=${t}`}
 $('f').oninput=links;$('f').onsubmit=e=>e.preventDefault();links();
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='Mensagem copiada. Cole em um e-mail para '+MAIL+'.'}catch{$('msg').textContent='Não foi possível copiar. Escreva para '+MAIL+'.'}};
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 // Loja genérica em desenho de linha (medidas em cm), montada conforme a rolagem
 const cv=document.getElementById('pc'),pin=document.querySelector('#peca .pin');
-if(window.THREE&&cv&&pin){
-const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+let R=null;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch{}
+// sem 3D no aparelho, a seção inteira continua escondida e não sobra vazio na página
+if(R){
+document.getElementById('peca').hidden=false;
+const T=THREE;
 R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-50000,50000);
 const UB=new T.BoxGeometry(1,1,1);UB.translate(0,.5,0);const UE=new T.EdgesGeometry(UB);
@@ -271,12 +234,14 @@ function dim(a,b,tk,txt){const A3=new T.Vector3(...a),B3=new T.Vector3(...b),K=n
  dim([t0.cx+t0.sx/2+12,t0.sy+12,t0.cz+t0.sz/2],[t0.cx+t0.sx/2+12,t0.sy+12,t0.cz-t0.sz/2],[12,0,0],m(t0.sz));
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(dpos,3));S.add(new T.LineSegments(g,DM));}
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2,mix=(a,b,f)=>a+(b-a)*f;
+// nova versão do conceito: as mesmas lojas trocam de acabamento, uma a uma
+const V2={[OAK]:new T.Color('#2a7ec9'),[BL]:new T.Color('#d8b88c'),[DK]:new T.Color('#0a0a0a')};
 const WC=new T.Color('#ffffff'),tc=new T.Color(),V=new T.Vector3();
 const offW=new T.Vector3(1700,1900,1350),offP=new T.Vector3(300,2600,1300);let off=offW,pad=1.06;
-const P=[['Conceito de loja','A operação vira planta: onde expor, onde atender e onde fechar a venda.'],['Protótipo','O espaço ganha forma, peça por peça, até a loja acender.'],['Manual de padrões','Cada elemento fica especificado: medida, material, cor e luz.'],['Manual de implantação','Outros imóveis, o mesmo conceito. Cada nova unidade abre com tudo pronto.']];
+const P=[['Conceito de loja','A operação vira planta: onde expor, onde atender e onde fechar a venda.'],['Protótipo','O espaço ganha forma, peça por peça, até a loja acender.'],['Manual de padrões','Cada elemento fica especificado: medida, material, cor e luz.'],['Manual de implantação','Outros imóveis, o mesmo conceito. Cada nova unidade abre com tudo pronto.'],['Nova versão','O negócio muda, e o conceito evolui com ele em todas as unidades.']];
 const labs=[['l0','eL1'],['l1','m1_1'],['l2','cx'],['l3','fb']].map(([i,k])=>[document.getElementById(i),k]);
 const $p=i=>document.getElementById(i),segs=[...$p('pph').children],dts=[...document.querySelectorAll('#peca dt')];
-let t=-1,W=0,H=0,ask=false,bA,bU;
+let t=-1,q=-1,W=0,H=0,ask=false,bA,bU;
 // caixa de enquadramento (no espaço da câmera) de um grupo de lojas
 function box(list){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const u of list)for(const X of[-u.W/2-20,u.W/2+20])for(const Y of[0,300])for(const Z of[25,-u.D-25]){V.set(u.x+X,Y,u.z+Z).applyMatrix4(cam.matrixWorldInverse);x0=Math.min(x0,V.x);x1=Math.max(x1,V.x);y0=Math.min(y0,V.y);y1=Math.max(y1,V.y)}return[x0,x1,y0,y1]}
 function size(){
@@ -291,10 +256,10 @@ function frame(f){
 }
 function draw(){
  ask=false;const r=pin.getBoundingClientRect(),span=r.height-window.innerHeight;
- const nt=span>0?cl(-r.top/span):0;
- if(nt===t&&W===cv.clientWidth&&H===cv.clientHeight)return;
+ const raw=span>0?cl(-r.top/span):0,nt=cl(raw/.84);
+ if(raw===q&&W===cv.clientWidth&&H===cv.clientHeight)return;
  if(W!==cv.clientWidth||H!==cv.clientHeight)size();if(!W)return;
- t=nt;const f=ease(cl((t-.78)/.14)),c=cl((t-.5)/.08);frame(f);
+ q=raw;t=nt;const v=cl((raw-.85)/.11),f=ease(cl((t-.78)/.14)),c=cl((t-.5)/.08);frame(f);
  for(const it of items){
   const p=it.p,u=it.u;let ap;
   if(it.ui==0)ap=p.t=='floor'?1:p.t=='zone'?cl(t/.1)*(1-cl((t-.42)/.08)):cl((t-.18-p.o*.3)/.06);
@@ -303,15 +268,15 @@ function draw(){
   const rise=p.t=='wall'?ap:1,drop=p.t=='f'?(1-ap)*380:0;
   it.g.position.set(u.x+p.cx,p.y+drop,u.z+p.cz);it.g.scale.set(p.sx,Math.max(.01,p.sy*rise),p.sz);
   it.fm.opacity=p.t=='zone'?ap*.9:ap;it.lm.opacity=p.t=='zone'?ap*.35:ap;
-  if(p.t=='zone'||p.t=='floor')it.fm.color.set(p.c);else it.fm.color.copy(WC).lerp(tc.set(p.c),it.ui?1:c);
+  if(p.t=='zone'||p.t=='floor')it.fm.color.set(p.c);else it.fm.color.copy(WC).lerp(tc.set(p.c).lerp(V2[p.c]||tc,V2[p.c]?ease(cl(v*2.5-it.ui*.5)):0),it.ui?1:c);
  }
  const lo=cl((t-.6)/.05)*(1-cl((t-.75)/.03));DM.opacity=lo;
  R.render(S,cam);
  for(const[el,p]of dims){V.copy(p).project(cam);el.style.opacity=lo;el.style.transform=`translate(${(V.x+1)/2*W}px,${(1-V.y)/2*H}px) translate(-50%,-50%)`}
  for(const[el,k]of labs){const p=A.L[k],dn=k=='fb';V.set(p.cx,dn?0:p.y+p.sy,p.cz).project(cam);el.style.opacity=lo;el.style.transform=`translate(${(V.x+1)/2*W}px,${(1-V.y)/2*H}px) translate(-50%,${dn?'40%':'-130%'})`}
- const ph=t<.2?0:t<.58?1:t<.78?2:3;$p('pt').textContent=P[ph][0];$p('pcap').textContent=P[ph][1];segs.forEach((s,i)=>s.classList.toggle('on',i<=ph));
+ const ph=v>0?4:t<.2?0:t<.58?1:t<.78?2:3;$p('pt').textContent=P[ph][0];$p('pcap').textContent=P[ph][1];segs.forEach((s,i)=>s.classList.toggle('on',i<=ph));
  if(ph<3){$p('pa').textContent=Math.round(A.W*A.D/1e4);$p('pe').textContent=A.n.e;$p('pm').textContent=A.n.m;['m² de loja','expositores','mesas'].forEach((x,i)=>dts[i]&&(dts[i].textContent=x))}
- else{const on=U.filter(u=>t>=u.ts);$p('pa').textContent=on.length;$p('pe').textContent=on.reduce((s,u)=>s+Math.round(u.W*u.D/1e4),0);$p('pm').textContent=on.reduce((s,u)=>s+u.n.e,0);['lojas','m² no total','expositores'].forEach((x,i)=>dts[i]&&(dts[i].textContent=x))}
+ else{const on=U.filter(u=>t>=u.ts);$p('pa').textContent=on.length;$p('pe').textContent=on.reduce((s,u)=>s+Math.round(u.W*u.D/1e4),0);$p('pm').textContent=ph==4?'2ª':on.reduce((s,u)=>s+u.n.e,0);['lojas','m² no total',ph==4?'versão do conceito':'expositores'].forEach((x,i)=>dts[i]&&(dts[i].textContent=x))}
 }
 const go=()=>{if(!ask){ask=true;requestAnimationFrame(draw)}};
 addEventListener('scroll',go,{passive:true});
